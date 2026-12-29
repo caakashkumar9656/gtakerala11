@@ -1,0 +1,33 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*\\.glb)",
+      "headers": [{ "key": "Content-Type", "value": "model/gltf-binary" }]
+    },
+    {
+      "source": "/(.*\\.gltf)",
+      "headers": [{ "key": "Content-Type", "value": "model/gltf+json" }]
+    },
+    {
+      "source": "/(.*\\.mp3)",
+      "headers": [{ "key": "Content-Type", "value": "audio/mpeg" }]
+    },
+    {
+      "source": "/(.*\\.wav)",
+      "headers": [{ "key": "Content-Type", "value": "audio/wav" }]
+    },
+    {
+      "source": "/(.*\\.js)",
+      "headers": [{ "key": "Content-Type", "value": "text/javascript; charset=utf-8" }]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17212a">
+    <meta name="description" content="IFK: Open World — a Kerala town adventure by CA Productions.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317212a'/%3E%3Ctext x='50%25' y='55%25' fill='%23ffc65b' font-family='sans-serif' font-size='25' font-weight='700' text-anchor='middle' dominant-baseline='middle'%3EIFK%3C/text%3E%3C/svg%3E">
+    <title>IFK: Open World | CA Productions</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
+    <main id="game" aria-label="IFK Open World game">
+      <div id="scene"></div>
+      <section id="start-screen" class="start-screen">
+        <div class="start-card">
+          <p class="eyebrow">CA PRODUCTIONS PRESENTS</p>
+          <h1>IFK: <span>OPEN WORLD</span></h1>
+          <p class="start-copy">A town of stories. One inspector on duty.</p>
+          <button id="play-button" class="play-button" type="button">PLAY</button>
+          <p class="start-controls">WASD to move <i>·</i> Shift to sprint <i>·</i> E to interact</p>
+        </div>
+      </section>
+      <section id="hud" class="hud hidden" aria-live="polite">
+        <div class="mission-card">
+          <div class="mission-label"><span class="mission-dot"></span> CURRENT MISSION</div>
+          <div id="mission-title">HQ Briefing</div>
+          <div id="mission-text">Meet President Alen at IFK HQ</div>
+          <div id="mission-distance"></div>
+        </div>
+        <div id="interaction-prompt" class="interaction-prompt hidden">E &nbsp; <span>INTERACT</span></div>
+        <div id="dialogue" class="dialogue hidden">
+          <div class="dialogue-name" id="dialogue-name"></div>
+          <div id="dialogue-text"></div>
+          <div class="dialogue-hint">PRESS E TO CONTINUE</div>
+        </div>
+        <div id="speedometer" class="speedometer hidden"><span id="speed-value">0</span><small>KM/H</small></div>
+        <div id="wanted-meter" class="wanted-meter" aria-label="Scene alert">
+          <div class="wanted-label">SCENE</div>
+          <div class="wanted-stars" aria-live="polite">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+        </div>
+        <div class="hud-actions">
+          <button id="controls-toggle" type="button" aria-expanded="false" title="Toggle controls">CONTROLS <kbd>C</kbd></button>
+          <button id="mute-toggle" type="button" aria-pressed="false" title="Mute audio">AUDIO ON</button>
+          <button id="weather-quick" type="button" aria-pressed="false" title="Toggle monsoon rain">☀ CLEAR</button>
+          <button id="pause-toggle" type="button" title="Pause the game">PAUSE <kbd>P</kbd></button>
+        </div>
+        <div id="controls-panel" class="controls-panel hidden">
+          <strong>FIELD CONTROLS</strong>
+          <span><kbd>W A S D</kbd> Move / drive</span>
+          <span><kbd>SHIFT</kbd> Sprint</span>
+          <span><kbd>SPACE</kbd> Jump</span>
+          <span><kbd>E</kbd> Talk / enter / exit</span>
+          <span><kbd>L</kbd> Jeep lights + siren</span>
+          <span><kbd>H</kbd> Horn</span>
+          <span><kbd>T</kbd> Skip time <kbd>R</kbd> Rain</span>
+          <span><kbd>C</kbd> Guide <kbd>P</kbd> Pause</span>
+          <span>Drag mouse to orbit camera</span>
+        </div>
+        <div id="mission-complete" class="mission-complete hidden" role="status" aria-live="polite">
+          <div id="mission-complete-label">MISSION PASSED</div>
+          <strong id="mission-complete-title"></strong>
+          <span id="mission-reward"></span>
+        </div>
+        <section id="pause-menu" class="pause-menu hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+          <div class="pause-card">
+            <p class="eyebrow">CA PRODUCTIONS</p>
+            <h2 id="pause-title">PAUSED</h2>
+            <button id="resume-button" class="resume-button" type="button">RESUME GAME</button>
+            <div class="pause-controls">
+              <strong>FIELD CONTROLS</strong>
+              <span><kbd>W A S D</kbd> Move / drive</span>
+              <span><kbd>SHIFT</kbd> Sprint</span>
+              <span><kbd>SPACE</kbd> Jump</span>
+              <span><kbd>E</kbd> Talk / enter / exit</span>
+              <span><kbd>L</kbd> Jeep lights + siren</span>
+              <span><kbd>H</kbd> Horn</span>
+              <span><kbd>T</kbd> Advance time <kbd>R</kbd> Rain</span>
+              <span><kbd>C</kbd> Control guide <kbd>ESC</kbd> Resume</span>
+              <span>Drag mouse to orbit camera</span>
+            </div>
+            <div class="quality-control">
+              <div class="quality-heading"><strong>GRAPHICS QUALITY</strong><span id="fps-readout">FPS --</span></div>
+              <div class="quality-options" role="group" aria-label="Graphics quality">
+                <button type="button" data-quality="low">LOW</button>
+                <button type="button" data-quality="medium">MEDIUM</button>
+                <button type="button" data-quality="high">HIGH</button>
+              </div>
+            </div>
+            <div class="pause-actions">
+              <button id="pause-mute-toggle" type="button">AUDIO ON</button>
+              <button id="time-skip" type="button">SKIP +6 HOURS</button>
+              <button id="rain-toggle-menu" type="button">TOGGLE RAIN</button>
+              <button id="reset-progress" class="reset-progress" type="button">RESET PROGRESS</button>
+            </div>
+          </div>
+        </section>
+        <div class="radar-wrap">
+          <canvas id="radar" width="180" height="180" aria-label="Nearby characters radar"></canvas>
+          <div class="world-status">
+            <span id="world-time">05:30 PM</span>
+            <span id="world-weather">☀ CLEAR</span>
+          </div>
+          <div class="radar-caption"><span></span> HARIPAD</div>
+        </div>
+        <div class="controls-hint"><kbd>WASD</kbd> MOVE <kbd>SHIFT</kbd> RUN <kbd>SPACE</kbd> JUMP</div>
+      </section>
+      <div id="loading" class="loading">LOADING HARIPAD…</div>
+    </main>
+  </body>
+</html>
